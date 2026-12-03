@@ -1,0 +1,16 @@
+services:
+  ps5-tracker:
+    build: .
+    container_name: ps5-tracker
+    restart: unless-stopped
+    env_file: .env
+    volumes:
+      # copies of unexpected pages end up in ./snapshots on your machine
+      - ./snapshots:/data/snapshots
+      # the tracker's log as a file (tracker.log, rotated at 1 MB, 3 old copies kept)
+      - ./logs:/data/logs
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
